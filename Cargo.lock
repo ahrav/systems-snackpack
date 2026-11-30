@@ -510,6 +510,10 @@ name = "topic123-hash-join-skew"
 version = "0.1.0"
 
 [[package]]
+name = "topic124-rdma-lifetimes"
+version = "0.1.0"
+
+[[package]]
 name = "userfaultfd-snapshot"
 version = "0.1.0"
 
