@@ -526,6 +526,10 @@ name = "topic127-http2-credit"
 version = "0.1.0"
 
 [[package]]
+name = "topic128-qpack"
+version = "0.1.0"
+
+[[package]]
 name = "userfaultfd-snapshot"
 version = "0.1.0"
 
