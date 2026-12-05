@@ -3,6 +3,9 @@ import itertools
 import subprocess
 import sys
 
+if not __debug__:
+    raise SystemExit("validation uses assert: run without python3 -O or PYTHONOPTIMIZE")
+
 import pylsqpack as q
 
 FIELD = [(b"x-region", b"pacific-northwest")]

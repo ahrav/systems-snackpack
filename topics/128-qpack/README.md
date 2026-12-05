@@ -52,7 +52,7 @@ feedback to track decoding and table use. Receipt alone leaves references
 outstanding. Eviction proceeds oldest first and requires both a confirmed
 insert and zero outstanding references. A pinned oldest entry can stop new
 insertions. Table space counts the original name and value lengths plus 32
-bytes per entry, 56 bytes here.
+bytes per entry, 57 bytes here.
 
 ## Choose a policy
 
@@ -71,7 +71,8 @@ time and feedback arrival. Compare the counters at each peer.
 
 ## Run
 
-Run these commands here with Python 3.11+ and Rust 1.93.1+.
+Run these commands here with Python 3.11+ and Rust 1.93.1+. Both Python scripts
+exit under `python3 -O` or `PYTHONOPTIMIZE`, which strip their assertions.
 
 ```sh
 python3 -m venv .venv

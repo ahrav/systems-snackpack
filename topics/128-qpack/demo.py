@@ -1,3 +1,6 @@
+if not __debug__:
+    raise SystemExit("validation uses assert: run without python3 -O or PYTHONOPTIMIZE")
+
 import pylsqpack as q
 
 fields = [(b"x-region", b"pacific-northwest")]
