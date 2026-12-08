@@ -542,6 +542,10 @@ name = "topic131-rpc-deadlines"
 version = "0.1.0"
 
 [[package]]
+name = "topic132-hedged-requests"
+version = "0.1.0"
+
+[[package]]
 name = "userfaultfd-snapshot"
 version = "0.1.0"
 
