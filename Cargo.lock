@@ -546,6 +546,10 @@ name = "topic132-hedged-requests"
 version = "0.1.0"
 
 [[package]]
+name = "topic133-consumer-rebalancing"
+version = "0.1.0"
+
+[[package]]
 name = "userfaultfd-snapshot"
 version = "0.1.0"
 
