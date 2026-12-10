@@ -550,6 +550,10 @@ name = "topic133-consumer-rebalancing"
 version = "0.1.0"
 
 [[package]]
+name = "topic134-cdc-snapshot-handoff"
+version = "0.1.0"
+
+[[package]]
 name = "userfaultfd-snapshot"
 version = "0.1.0"
 
