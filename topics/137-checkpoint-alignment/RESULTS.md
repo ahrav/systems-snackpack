@@ -66,7 +66,7 @@ assign its cause. Compare modes within each host.
 
 | Name | CPU and OS | Python / SQLite | Rust |
 |---|---|---|---|
-| mac | Apple M5 Pro, macOS 26.7.3 arm64 | 3.13.16 / 3.54.0 | 1.93.1 |
+| mac | Apple M5 Pro, macOS 26.7.3 arm64 | 3.13.16 / 3.54.0 | 1.99.0 |
 | arm | ARM part 0xd40, Amazon Linux 2023 aarch64 | 3.9.25 / 3.40.0 | 1.98.1 |
 | x86 | Intel Xeon Platinum 8488C, Amazon Linux 2023 x86-64 | 3.9.25 / 3.40.0 | 1.99.0 |
 
