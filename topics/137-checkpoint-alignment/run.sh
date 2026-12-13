@@ -5,7 +5,7 @@ tmp=$(mktemp -d)
 trap 'rm -f "$tmp/test" "$tmp/libtopic137_checkpoint_alignment.rlib" && rmdir "$tmp"' EXIT
 uname -sm
 if [ "$(uname -s)" = Darwin ]; then
-    sysctl -n machdep.cpu.brand_string
+    sysctl -n machdep.cpu.brand_string || echo "CPU brand unavailable"
     sw_vers
 else
     head -3 /etc/os-release
