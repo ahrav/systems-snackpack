@@ -35,8 +35,10 @@ can misrepresent the state of other articles.
 
 A causally stable removal at B means every later delivery there follows
 the removal in causal order. Under reliable causal broadcast with fixed
-members, B can wait for a later broadcast from each peer that observed the
-removal. Separate acknowledgments can arrive before a concurrent save.
+members, one sufficient test is to deliver a marker at B from every other
+member. Each sender must broadcast its marker after processing the removal.
+A silent member delays this test. A separate acknowledgment can arrive
+before a concurrent save.
 
 Snapshot replay needs its own rule. Replacing the last removal evidence
 requires excluding every old copy, including delayed messages and backups.
