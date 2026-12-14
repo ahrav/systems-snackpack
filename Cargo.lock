@@ -566,6 +566,10 @@ name = "topic137-checkpoint-alignment"
 version = "0.1.0"
 
 [[package]]
+name = "topic138-observed-remove-set"
+version = "0.1.0"
+
+[[package]]
 name = "userfaultfd-snapshot"
 version = "0.1.0"
 
