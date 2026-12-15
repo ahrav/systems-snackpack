@@ -570,6 +570,10 @@ name = "topic138-observed-remove-set"
 version = "0.1.0"
 
 [[package]]
+name = "topic139-escrow-counters"
+version = "0.1.0"
+
+[[package]]
 name = "userfaultfd-snapshot"
 version = "0.1.0"
 
