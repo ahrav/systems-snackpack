@@ -1,0 +1,31 @@
+archive_sha256=cac9ca602ce1d9acb7357ab9c4ea7509db9d3571fda3a5d75642dc16c611324f
+Darwin arm64
+ProductName:		macOS
+ProductVersion:		26.7.4
+BuildVersion:		25G429
+rustc 1.93.1 (01f6ddf75 2026-02-11)
+
+running 5 tests
+test tests::compatible_snapshot_merge_has_join_laws ... ok
+test tests::overflow_and_wrong_allocation_preserve_state ... ok
+test tests::skew_strands_rights_until_transfer_arrives ... ok
+test tests::same_owner_fork_hides_an_acknowledged_sale ... ok
+test tests::transfer_is_unavailable_until_delivered_and_replay_is_idempotent ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 1 test
+test src/lib.rs - (line 11) ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+all doctests ran in 0.77s; merged doctests compilation took 0.27s
+Python 3.13.16
+SQLite 3.54.0
+partition: A=0 B=4; A request for 1 is refused
+transfer committed: A=0 B=1 in_transit=3
+after duplicate delivery and sale: A=2 B=1 stock=3
+unsafe cloned owner: accepted=2 recorded=1 supply=1
+oracle: 262144 histories, 1048576 field comparisons passed
+{"delivery_orders": 12, "early_publish_rights": 4, "early_publish_supply": 2, "process_exits": 12, "retry_and_payload_checks": "passed", "safe_race_accepted": 1, "unsafe_race_accepted": 2}
