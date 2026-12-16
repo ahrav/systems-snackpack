@@ -1,0 +1,20 @@
+digraph G {
+  graph [rankdir=LR,bgcolor="white",pad="0.25",nodesep="0.4",ranksep="0.55",fontname="Helvetica",label="Two backlogged tenants: A = 500 bytes/job, B = 1500 bytes/job",labelloc=t,fontsize=20];
+  node [shape=box,style="rounded,filled",fillcolor="#eef4fc",fontname="Helvetica",fontsize=16,margin="0.16,0.12"];
+  edge [fontname="Helvetica",fontsize=14];
+  rr [label="Request round-robin
+One job per visit"];
+  rr1 [label="A: 500 bytes
+B: 1500 bytes",fillcolor="#fff0dc"];
+  rr2 [label="Shares per cycle
+A: 25%   B: 75%",fillcolor="#fff0dc"];
+  drr [label="Deficit round-robin
+Add 1500 bytes per visit"];
+  drr1 [label="A: 3 jobs = 1500 bytes
+B: 1 job = 1500 bytes",fillcolor="#e4f5e8"];
+  drr2 [label="Shares per cycle
+A: 50%   B: 50%",fillcolor="#e4f5e8"];
+  rr -> rr1 -> rr2;
+  drr -> drr1 -> drr2;
+  {rank=same;rr;drr;}
+}

@@ -1,0 +1,97 @@
+archive_sha256 97bdf3b9cb3d78351be08fb79f005024516a1c3e523527580f79c60790d78d05
+Darwin c0c7db201688 25.6.0 Darwin Kernel Version 25.6.0: Fri Nov 20 16:09:22 PST 2026; root:xnu-12377.161.15.702.20~3/RELEASE_ARM64_T6050 arm64
+rustc 1.93.1 (01f6ddf75 2026-02-11)
+HOST c0c7db201688 arm64 macOS-26.7.4-arm64-arm-64bit-Mach-O
+18c527d4dac8c9dfa8e8a5bdaf35631115892f748f2741efdc213f99fdf25504 src/lib.rs
+b600dc2bf3821f876110f573122c4ab96a11e9165f3c07275d1b4bfd7bb32b3e src/main.rs
+4d03421cb1bec34b445ee65961abd9b273b9a23f0c446db981ea897af30a0286 check.py
+5f85b5977c95fe20645745bf5168ae53b4262865508aca0c585afa9ad74bb1e9 measure.py
+ad3d795231c2d4440b089e2388bff6ffdfe9f031d1035b8aa29762382720e3ce run.sh
+
+running 6 tests
+test tests::active_membership_and_reactivation_order ... ok
+test tests::credit_carries_and_empty_resets ... ok
+test tests::maximum_values_use_wide_credit ... ok
+test tests::weighted_service_and_residual_identity ... ok
+test tests::zero_cost_rejected - should panic ... ok
+test tests::zero_quantum_rejected - should panic ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 1 test
+test src/lib.rs - (line 5) ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+all doctests ran in 0.65s; merged doctests compilation took 0.26s
+order: AAABAAAB
+bytes: [3000, 3000]
+final deficit: [0, 0]
+{"oracle_cases": 25600, "departures": 130560}
+[
+  {
+    "policy": "rr",
+    "bytes": [
+      150000,
+      450000
+    ],
+    "first_completion_bytes": [
+      500,
+      2000
+    ],
+    "max_intercompletion_bytes": [
+      2000,
+      2000
+    ],
+    "model_rate_bytes_per_us": 1000
+  },
+  {
+    "policy": "500",
+    "bytes": [
+      300000,
+      300000
+    ],
+    "first_completion_bytes": [
+      500,
+      3000
+    ],
+    "max_intercompletion_bytes": [
+      2000,
+      3000
+    ],
+    "model_rate_bytes_per_us": 1000
+  },
+  {
+    "policy": "1500",
+    "bytes": [
+      300000,
+      300000
+    ],
+    "first_completion_bytes": [
+      500,
+      3000
+    ],
+    "max_intercompletion_bytes": [
+      2000,
+      3000
+    ],
+    "model_rate_bytes_per_us": 1000
+  },
+  {
+    "policy": "6000",
+    "bytes": [
+      300000,
+      300000
+    ],
+    "first_completion_bytes": [
+      500,
+      7500
+    ],
+    "max_intercompletion_bytes": [
+      6500,
+      7500
+    ],
+    "model_rate_bytes_per_us": 1000
+  }
+]
