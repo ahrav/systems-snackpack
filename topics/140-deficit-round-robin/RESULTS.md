@@ -15,9 +15,10 @@ Linux 6.12.120-145.219.amzn2023 and pin CPU 0. Local macOS 26.7.4 arm64 is unpin
 marketing model is unavailable in this run.
 Rust 1.93.1, edition 2024, opt-level 3, generic target on each architecture.
 
-## Measured scheduler CPU time
+## Measured scheduler drain time
 
-Cells are median [minimum, maximum] ns/job from six process trials. Workloads,
+Cells are median [minimum, maximum] ns/job from six process trials.
+Nanoseconds measure elapsed wall time with Rust Instant. Workloads,
 input sizes, timed boundaries, ordering and selection rule are in README.md.
 Queues are warmed by enqueue outside timing. Host frequency, thermals, shared
 load and SMT interference are uncontrolled. Values describe these implementations.
