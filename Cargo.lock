@@ -116,6 +116,10 @@ name = "database-index-internals"
 version = "0.1.0"
 
 [[package]]
+name = "deficit-round-robin"
+version = "0.1.0"
+
+[[package]]
 name = "distributed-atomic-commit"
 version = "0.1.0"
 
