@@ -1,0 +1,23 @@
+{
+  "commit": "470cf8f1651442f6fe5b30452a3a7d7edc356a50",
+  "archive_sha256": "6db4e3f4fa7feb2d1312cb70ac28b48b293adbf53bf690cc050c95e9c2ddd006",
+  "runs": [
+    {
+      "host": "macos",
+      "exit_code": 0,
+      "path": "/Users/ahrav/Documents/Codex/2026-12-17/advanced-systems-daily-curriculum/work/replay-initial-macos"
+    },
+    {
+      "host": "dev-dsk-ahrav-2b-7dc7bd93.us-west-2.amazon.com",
+      "name": "arm",
+      "exit_code": 0,
+      "path": "/tmp/topic141-initial-GI3LgSMc"
+    },
+    {
+      "host": "xxl",
+      "name": "x86",
+      "exit_code": 0,
+      "path": "/tmp/topic141-initial-I5012yet"
+    }
+  ]
+}
