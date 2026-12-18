@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="480" viewBox="0 0 1000 480">
+<defs>
+ <marker id="tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#007468"/></marker>
+ <style>text{font-family:Helvetica,Arial,sans-serif;fill:#132e45;font-size:21px}.head{font-size:30px;font-weight:bold}.sub{font-size:17px;letter-spacing:1.4px;font-weight:bold;fill:#436079}.cap{font-size:18px;fill:#415971}.code{font-family:Menlo,monospace;font-size:19px}.green{fill:#00695e;font-weight:bold}.flow{stroke:#007468;stroke-width:3;marker-end:url(#tip);fill:none}</style>
+</defs>
+<rect width="1000" height="480" fill="#f7f9fc" rx="16"/>
+<text x="32" y="47" class="head">Moving a handle while a future is suspended</text>
+<text x="33" y="91" class="sub">HANDLE LOCATION</text><text x="430" y="91" class="sub">SAME HEAP ALLOCATION THROUGH BOTH STEPS</text>
+<g fill="#e3eefa" stroke="#92b4d1" stroke-width="1.5">
+<rect x="32" y="113" width="274" height="74" rx="10"/><rect x="32" y="242" width="274" height="74" rx="10"/></g>
+<text x="49" y="143" font-weight="bold">1. Poll in slot 0</text><text x="49" y="170" class="code">Pin&lt;Box&lt;Option&lt;F&gt;&gt;&gt;</text>
+<text x="49" y="272" font-weight="bold">2. Move to slot 1</text><text x="49" y="299" class="code">Pin&lt;Box&lt;Option&lt;F&gt;&gt;&gt;</text>
+<path class="flow" d="M62 190V234.9"/><text x="82" y="220" class="cap">transfer ownership</text>
+<path class="flow" d="M306 150H358L419.4 200.7"/><path class="flow" d="M306 279H358L419.4 227.3"/>
+<rect x="430" y="113" width="538" height="203" rx="13" fill="#fff" stroke="#007468" stroke-width="2.5"/>
+<text x="452" y="147" class="code">Some(F) • Pending</text>
+<rect x="451" y="167" width="496" height="128" rx="9" fill="#e0f4ee"/>
+<text x="470" y="198" class="green">F holds a borrow across .await</text>
+<rect x="472" y="217" width="153" height="54" rx="7" fill="#fff"/>
+<text x="548" y="251" text-anchor="middle" class="code">guard.0</text>
+<path class="flow" d="M625 244H743.9"/>
+<rect x="750" y="217" width="174" height="54" rx="7" fill="#fff"/>
+<text x="837" y="251" text-anchor="middle" class="code">byte = 42</text>
+<path d="M32 343H968" stroke="#adc1ce"/>
+<text x="32" y="382" class="green">Resume</text><text x="166" y="382">Read 42, drop the guard. poll returns Ready(42). The driver clears the slot.</text>
+<text x="32" y="425" class="green">Cancel</text><text x="166" y="425">Set the slot to None. The guard reads 42 during in-place destruction.</text>
+<text x="32" y="460" class="cap">The two handles show successive states. Only one owns the allocation at a time.</text>
+</svg>

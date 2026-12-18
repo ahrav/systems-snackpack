@@ -1,0 +1,160 @@
+archive sha256 244e1e17c1c4e4119a234c1be1d696f8829729a785f4503a21d75bca16056dd4
+
+$ uname -srm
+Linux 6.12.120-145.219.amzn2023.x86_64 x86_64
+
+$ lscpu | grep -E "Vendor ID|Model name|CPU part"
+Vendor ID:                               GenuineIntel
+Model name:                              Intel(R) Xeon(R) Platinum 8488C
+
+$ rustc -V
+rustc 1.93.1 (01f6ddf75 2026-02-11)
+
+$ cargo run -p pin-projection --example pin
+   Compiling pin-projection v0.1.0 (/local/home/ahrav/.tmp/pin142.hgD5HW/topics/142-pin-projection)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.28s
+     Running `/home/ahrav/.tmp/pin142.hgD5HW/target/debug/examples/pin`
+drop reads 42
+Ready(42)
+cancel
+drop reads 42
+
+$ cargo test -p pin-projection --lib -- --show-output
+   Compiling pin-projection v0.1.0 (/local/home/ahrav/.tmp/pin142.hgD5HW/topics/142-pin-projection)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.42s
+     Running unittests src/lib.rs (/home/ahrav/.tmp/pin142.hgD5HW/target/debug/deps/pin_projection-ab155c3906c4cce4)
+
+running 6 tests
+test tests::cancellation_before_first_poll_never_constructs_a_guard ... ok
+test tests::local_slot_completes_then_cancels_a_replacement ... ok
+test tests::child_poll_panic_leaves_the_child_in_its_slot ... ok
+test tests::moved_handle_resumes_a_mutable_self_borrow ... ok
+test tests::unwind_drops_a_suspended_child ... ok
+test tests::all_schedules ... ok
+
+successes:
+
+---- tests::child_poll_panic_leaves_the_child_in_its_slot stdout ----
+
+thread 'tests::child_poll_panic_leaves_the_child_in_its_slot' (497622) panicked at topics/142-pin-projection/src/tests.rs:181:9:
+boom
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- tests::unwind_drops_a_suspended_child stdout ----
+
+thread 'tests::unwind_drops_a_suspended_child' (497626) panicked at topics/142-pin-projection/src/tests.rs:170:9:
+cancel
+
+---- tests::all_schedules stdout ----
+65536 histories of 8 operations
+
+
+successes:
+    tests::all_schedules
+    tests::cancellation_before_first_poll_never_constructs_a_guard
+    tests::child_poll_panic_leaves_the_child_in_its_slot
+    tests::local_slot_completes_then_cancels_a_replacement
+    tests::moved_handle_resumes_a_mutable_self_borrow
+    tests::unwind_drops_a_suspended_child
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.19s
+
+
+$ cargo test -p pin-projection --doc
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.01s
+   Doc-tests pin_projection
+
+running 2 tests
+test topics/142-pin-projection/src/lib.rs - poll_slot (line 49) ... ok
+test topics/142-pin-projection/src/lib.rs - poll_slot (line 24) ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 1 test
+test topics/142-pin-projection/src/lib.rs - poll_slot (line 41) - compile fail ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+
+all doctests ran in 0.42s; merged doctests compilation took 0.29s
+
+$ cargo test -p pin-projection --release --lib
+   Compiling pin-projection v0.1.0 (/local/home/ahrav/.tmp/pin142.hgD5HW/topics/142-pin-projection)
+    Finished `release` profile [optimized] target(s) in 0.32s
+     Running unittests src/lib.rs (/home/ahrav/.tmp/pin142.hgD5HW/target/release/deps/pin_projection-6cf137a78b47dc40)
+
+running 6 tests
+test tests::cancellation_before_first_poll_never_constructs_a_guard ... ok
+test tests::local_slot_completes_then_cancels_a_replacement ... ok
+test tests::child_poll_panic_leaves_the_child_in_its_slot ... ok
+test tests::moved_handle_resumes_a_mutable_self_borrow ... ok
+test tests::unwind_drops_a_suspended_child ... ok
+test tests::all_schedules ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+
+$ cmp want.txt got.txt
+example output matches the README listing
+
+$ rustc --edition=2024 neg.rs
+error[E0277]: `{async block@neg.rs:2:34: 2:39}` cannot be unpinned
+error: aborting due to 1 previous error
+
+$ rustc +nightly -V
+rustc 1.99.0-nightly (da86f4d07 2026-07-24)
+
+$ cargo +nightly miri --version
+miri 0.1.0 (da86f4d072 2026-07-24)
+
+$ cargo +nightly miri test -p pin-projection --lib
+   Compiling pin-projection v0.1.0 (/local/home/ahrav/.tmp/pin142.hgD5HW/topics/142-pin-projection)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.13s
+     Running unittests src/lib.rs (/home/ahrav/.tmp/pin142.hgD5HW/target/miri/x86_64-unknown-linux-gnu/debug/deps/pin_projection-c582d294886fe32b)
+
+running 6 tests
+test tests::all_schedules ... ok
+test tests::cancellation_before_first_poll_never_constructs_a_guard ... ok
+test tests::child_poll_panic_leaves_the_child_in_its_slot ... ok
+test tests::local_slot_completes_then_cancels_a_replacement ... ok
+test tests::moved_handle_resumes_a_mutable_self_borrow ... ok
+test tests::unwind_drops_a_suspended_child ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 8.13s
+
+
+$ cargo +nightly miri run -p pin-projection --example pin
+   Compiling pin-projection v0.1.0 (/local/home/ahrav/.tmp/pin142.hgD5HW/topics/142-pin-projection)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.25s
+     Running `/local/home/ahrav/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/bin/cargo-miri runner /home/ahrav/.tmp/pin142.hgD5HW/target/miri/x86_64-unknown-linux-gnu/debug/examples/pin`
+drop reads 42
+Ready(42)
+cancel
+drop reads 42
+
+$ export MIRIFLAGS=-Zmiri-tree-borrows
+
+$ cargo +nightly miri test -p pin-projection --lib
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.01s
+     Running unittests src/lib.rs (/home/ahrav/.tmp/pin142.hgD5HW/target/miri/x86_64-unknown-linux-gnu/debug/deps/pin_projection-c582d294886fe32b)
+
+running 6 tests
+test tests::all_schedules ... ok
+test tests::cancellation_before_first_poll_never_constructs_a_guard ... ok
+test tests::child_poll_panic_leaves_the_child_in_its_slot ... ok
+test tests::local_slot_completes_then_cancels_a_replacement ... ok
+test tests::moved_handle_resumes_a_mutable_self_borrow ... ok
+test tests::unwind_drops_a_suspended_child ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 8.13s
+
+
+$ cargo +nightly miri run -p pin-projection --example pin
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.01s
+     Running `/local/home/ahrav/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/bin/cargo-miri runner /home/ahrav/.tmp/pin142.hgD5HW/target/miri/x86_64-unknown-linux-gnu/debug/examples/pin`
+drop reads 42
+Ready(42)
+cancel
+drop reads 42
+
+verification complete
