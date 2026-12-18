@@ -13,6 +13,10 @@ async fn read() -> u8 {
     let byte = 42;
     let guard = Guard(&byte);
     let mut first = true;
+    // `move` keeps `first` in the closure across suspension. Between polls,
+    // `main` takes a shared reference to the child to compare its address.
+    // Miri's Stacked Borrows and Tree Borrows reject a later write through a
+    // `&mut` borrow that the child holds across that reference.
     poll_fn(move |cx| {
         if std::mem::take(&mut first) {
             cx.waker().wake_by_ref();
@@ -35,7 +39,9 @@ fn main() {
         let child = slot1.as_mut().as_pin_mut().unwrap();
         assert!(std::ptr::eq(addr, child.as_ref().get_ref()));
         if resume {
-            println!("{:?}", child.poll(cx));
+            let out = child.poll(cx);
+            assert_eq!(out, Poll::Ready(42));
+            println!("{out:?}");
         } else {
             println!("cancel");
         }
