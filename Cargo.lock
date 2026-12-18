@@ -260,6 +260,10 @@ name = "pgo-post-link-optimization"
 version = "0.1.0"
 
 [[package]]
+name = "pin-projection"
+version = "0.1.0"
+
+[[package]]
 name = "queueing-service-design"
 version = "0.1.0"
 
