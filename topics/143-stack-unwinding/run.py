@@ -3,8 +3,10 @@ import itertools
 import os
 import platform
 import re
+import shutil
 import statistics
 import subprocess
+import tempfile
 
 
 def out(*args):
@@ -18,9 +20,12 @@ def check_trace(name, tail):
     print(code)
     op = re.search(r"\s(callq?|bl|jmpq?|b)\s+[0-9a-f]+ <scan>", code)
     assert op and (op[1] in ("jmp", "jmpq", "b")) == tail, "inspect emitted route"
-    found = re.findall(r"\((\w+)\+0x", trace)
     callers = ["scan", "serve", "main"] if tail else ["scan", "route", "serve", "main"]
-    assert found[:len(callers)+1] == ["capture"] + callers, found
+    frames = trace.splitlines()[:-1]
+    expected = ["capture"] + callers
+    assert len(frames) >= len(expected)
+    for line, symbol in zip(frames, expected):
+        assert f"({symbol}+0x" in line, (line, symbol)
     inline = out("addr2line", "-e", name, "-f", "-i", trace.splitlines()[-1])
     print(inline)
     if name == "stripped":
@@ -29,7 +34,7 @@ def check_trace(name, tail):
         assert inline.splitlines()[::2][:2] == ["mix", "scan"], inline
 
 
-if __name__ == "__main__":
+def experiment():
     if not __debug__:
         raise SystemExit("Run with Python assertions enabled")
     cpu = min(os.sched_getaffinity(0))
@@ -50,6 +55,7 @@ if __name__ == "__main__":
     print(out("readelf", "--debug-dump=frames-interp", "omit"))
     print(out("objdump", "-d", "--disassemble=scan", "omit"))
     print(out("ldd", "walk"))
+    print(out("objdump", "-d", "--disassemble=capture", "walk"))
     out("strip", "--strip-debug", "-o", "stripped", "omit")
     sections = out("readelf", "-SW", "stripped")
     assert ".eh_frame" in sections and ".debug_info" not in sections
@@ -68,3 +74,14 @@ if __name__ == "__main__":
             print("trial", block, mode, n, elapsed, result, *path)
     for mode, vals in times.items():
         print("ns/capture", mode, "median/min/max", statistics.median(vals), min(vals), max(vals))
+
+if __name__ == "__main__":
+    with tempfile.TemporaryDirectory() as folder:
+        for file in ("trace.c", "walk.c"):
+            shutil.copyfile(file, os.path.join(folder, file))
+        original = os.getcwd()
+        try:
+            os.chdir(folder)
+            experiment()
+        finally:
+            os.chdir(original)
