@@ -1,0 +1,320 @@
+7df589876efe4730ff5a3cdab736aff19674b21f849b2dc0ae4a8860ce4b0cc9  source.tar
+Linux 6.12.120-145.219.amzn2023.aarch64 aarch64
+Architecture:                            aarch64
+Vendor ID:                               ARM
+rustc 1.98.1 (48a229cea 2026-09-01)
+
+running 2 tests
+test tests::refuses_intermediate_wrap ... ok
+test tests::compare_virtual_memory ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.89s
+
+
+running 1 test
+test src/lib.rs - return_pc (line 9) ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+all doctests ran in 0.34s; merged doctests compilation took 0.33s
+aarch64 6.12.120-145.219.amzn2023.aarch64 cpu 0
+gcc (GCC) 11.5.0 20240719 (Red Hat 11.5.0-5) ldd (GNU libc) 2.34
+gcc -O2 -g -rdynamic -no-pie -fasynchronous-unwind-tables -fno-omit-frame-pointer -fno-optimize-sibling-calls trace.c -o ordinary -ldl
+readelf: Warning: Gap in build notes detected from 0x41013d to 0x410147
+349304170ba49277ce52a36f30814cd665ba4ace
+ordinary
+./ordinary(capture+0x1c)[0x41023c]
+./ordinary(scan+0xc)[0x41028c]
+./ordinary(route+0xc)[0x4102ac]
+./ordinary(serve+0xc)[0x4102cc]
+./ordinary(main+0xc)[0x4100cc]
+/lib64/libc.so.6(+0x30558)[0xffffa932f558]
+/lib64/libc.so.6(__libc_start_main+0x9c)[0xffffa932f63c]
+./ordinary(_start+0x30)[0x410130]
+0x41028b
+ordinary:     file format elf64-littleaarch64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .text:
+
+00000000004102a0 <route>:
+  4102a0:	a9bf7bfd 	stp	x29, x30, [sp, #-16]!
+  4102a4:	910003fd 	mov	x29, sp
+  4102a8:	97fffff6 	bl	410280 <scan>
+  4102ac:	a8c17bfd 	ldp	x29, x30, [sp], #16
+  4102b0:	d65f03c0 	ret
+
+Disassembly of section .fini:
+mix
+/local/home/ahrav/.tmp/tmpny8xg5n8/trace.c:15
+scan
+/local/home/ahrav/.tmp/tmpny8xg5n8/trace.c:17
+gcc -O2 -g -rdynamic -no-pie -fasynchronous-unwind-tables -fomit-frame-pointer -fno-optimize-sibling-calls trace.c -o omit -ldl
+readelf: Warning: Gap in build notes detected from 0x41013d to 0x410147
+aa8edb38ab2fdb9a3bfd96b617eaf779ac8a80d4
+omit
+./omit(capture+0x14)[0x410234]
+./omit(scan+0x8)[0x410270]
+./omit(route+0x8)[0x410288]
+./omit(serve+0x8)[0x410298]
+./omit(main+0x8)[0x4100c8]
+/lib64/libc.so.6(+0x30558)[0xffff8e3a8558]
+/lib64/libc.so.6(__libc_start_main+0x9c)[0xffff8e3a863c]
+./omit(_start+0x30)[0x410130]
+0x41026f
+omit:     file format elf64-littleaarch64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .text:
+
+0000000000410280 <route>:
+  410280:	f81f0ffe 	str	x30, [sp, #-16]!
+  410284:	97fffff9 	bl	410268 <scan>
+  410288:	f84107fe 	ldr	x30, [sp], #16
+  41028c:	d65f03c0 	ret
+
+Disassembly of section .fini:
+mix
+/local/home/ahrav/.tmp/tmpny8xg5n8/trace.c:15
+scan
+/local/home/ahrav/.tmp/tmpny8xg5n8/trace.c:17
+gcc -O2 -g -rdynamic -no-pie -fasynchronous-unwind-tables -fno-omit-frame-pointer -foptimize-sibling-calls trace.c -o tail -ldl
+readelf: Warning: Gap in build notes detected from 0x41013d to 0x410147
+e685869f8817a96d52e239975b2ff838148fc517
+tail
+./tail(capture+0x1c)[0x41023c]
+./tail(scan+0xc)[0x41028c]
+./tail(serve+0xc)[0x4102b0]
+./tail(main+0xc)[0x4100cc]
+/lib64/libc.so.6(+0x30558)[0xffff92026558]
+/lib64/libc.so.6(__libc_start_main+0x9c)[0xffff9202663c]
+./tail(_start+0x30)[0x410130]
+0x41028b
+tail:     file format elf64-littleaarch64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .text:
+
+00000000004102a0 <route>:
+  4102a0:	17fffff8 	b	410280 <scan>
+
+Disassembly of section .fini:
+mix
+/local/home/ahrav/.tmp/tmpny8xg5n8/trace.c:15
+scan
+/local/home/ahrav/.tmp/tmpny8xg5n8/trace.c:17
+gcc -O2 -g -rdynamic -no-pie -fasynchronous-unwind-tables -fno-omit-frame-pointer -fno-optimize-sibling-calls walk.c -o walk -ldl
+readelf: Warning: Gap in build notes detected from 0x4102bd to 0x4102c7
+f9de21dfbcc710924e28438baf82d4b039cded8d
+Contents of the .eh_frame section:
+
+
+00000000 0000000000000010 00000000 CIE "zR" cf=4 df=-8 ra=30
+   LOC           CFA
+0000000000000000 sp+0
+
+00000014 0000000000000010 00000018 FDE cie=00000000 pc=0000000000410100..000000000041013c
+   LOC           CFA      ra
+0000000000410100 sp+0     u
+0000000000410104 sp+0     u
+
+00000028 0000000000000014 0000002c FDE cie=00000000 pc=0000000000410140..0000000000410148
+
+00000040 0000000000000010 00000044 FDE cie=00000000 pc=0000000000410160..0000000000410190
+
+00000054 0000000000000010 00000058 FDE cie=00000000 pc=0000000000410190..00000000004101cc
+
+00000068 0000000000000024 0000006c FDE cie=00000000 pc=00000000004101cc..0000000000410204
+   LOC           CFA      x19   x29   ra
+00000000004101cc sp+0     u     u     u
+00000000004101d0 sp+0     u     u     u
+00000000004101d4 sp+32    u     c-32  c-24
+00000000004101dc sp+32    c-16  c-32  c-24
+00000000004101fc sp+0     u     u     u
+0000000000410200 sp+0     u     u     u
+
+00000090 0000000000000014 00000094 FDE cie=00000000 pc=0000000000410204..000000000041020c
+
+000000a8 000000000000001c 000000ac FDE cie=00000000 pc=0000000000410220..0000000000410268
+   LOC           CFA      x19   ra
+0000000000410220 sp+0     u     u
+0000000000410224 sp+144   c-144 c-136
+0000000000410264 sp+0     u     u
+
+000000c8 0000000000000018 000000cc FDE cie=00000000 pc=0000000000410268..000000000041027c
+   LOC           CFA      ra
+0000000000410268 sp+0     u
+000000000041026c sp+16    c-16
+0000000000410278 sp+0     u
+
+000000e4 0000000000000018 000000e8 FDE cie=00000000 pc=0000000000410280..0000000000410290
+   LOC           CFA      ra
+0000000000410280 sp+0     u
+0000000000410284 sp+16    c-16
+000000000041028c sp+0     u
+
+00000100 0000000000000018 00000104 FDE cie=00000000 pc=0000000000410290..00000000004102a4
+   LOC           CFA      ra
+0000000000410290 sp+0     u
+0000000000410294 sp+16    c-16
+00000000004102a0 sp+0     u
+
+0000011c 0000000000000018 00000120 FDE cie=00000000 pc=00000000004100c0..00000000004100d8
+   LOC           CFA      ra
+00000000004100c0 sp+0     u
+00000000004100c4 sp+16    c-16
+00000000004100d4 sp+0     u
+
+00000138 ZERO terminator
+omit:     file format elf64-littleaarch64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .text:
+
+0000000000410268 <scan>:
+  410268:	f81f0ffe 	str	x30, [sp, #-16]!
+  41026c:	97ffffed 	bl	410220 <capture>
+  410270:	11000400 	add	w0, w0, #0x1
+  410274:	f84107fe 	ldr	x30, [sp], #16
+  410278:	d65f03c0 	ret
+
+Disassembly of section .fini:
+linux-vdso.so.1 (0x0000ffff9db26000)
+	libc.so.6 => /lib64/libc.so.6 (0x0000ffff9d902000)
+	/lib/ld-linux-aarch64.so.1 (0x0000ffff9dad0000)
+walk:     file format elf64-littleaarch64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .text:
+
+00000000004103a0 <capture>:
+  4103a0:	a9bc7bfd 	stp	x29, x30, [sp, #-64]!
+  4103a4:	910003fd 	mov	x29, sp
+  4103a8:	7100041f 	cmp	w0, #0x1
+  4103ac:	540000c0 	b.eq	4103c4 <capture+0x24>  // b.none
+  4103b0:	7100081f 	cmp	w0, #0x2
+  4103b4:	540002e0 	b.eq	410410 <capture+0x70>  // b.none
+  4103b8:	52800020 	mov	w0, #0x1                   	// #1
+  4103bc:	a8c47bfd 	ldp	x29, x30, [sp], #64
+  4103c0:	d65f03c0 	ret
+  4103c4:	a9400fa0 	ldp	x0, x3, [x29]
+  4103c8:	90000182 	adrp	x2, 440000 <strtoul@GLIBC_2.17>
+  4103cc:	d2800001 	mov	x1, #0x0                   	// #0
+  4103d0:	91018044 	add	x4, x2, #0x60
+  4103d4:	91008085 	add	x5, x4, #0x20
+  4103d8:	f9003043 	str	x3, [x2, #96]
+  4103dc:	f8656822 	ldr	x2, [x1, x5]
+  4103e0:	eb00005f 	cmp	x2, x0
+  4103e4:	540002e1 	b.ne	410440 <capture+0xa0>  // b.any
+  4103e8:	f9400403 	ldr	x3, [x0, #8]
+  4103ec:	8b010082 	add	x2, x4, x1
+  4103f0:	91002021 	add	x1, x1, #0x8
+  4103f4:	f9400000 	ldr	x0, [x0]
+  4103f8:	f9000443 	str	x3, [x2, #8]
+  4103fc:	f100603f 	cmp	x1, #0x18
+  410400:	54fffee1 	b.ne	4103dc <capture+0x3c>  // b.any
+  410404:	52800020 	mov	w0, #0x1                   	// #1
+  410408:	a8c47bfd 	ldp	x29, x30, [sp], #64
+  41040c:	d65f03c0 	ret
+  410410:	528000a1 	mov	w1, #0x5                   	// #5
+  410414:	910063a0 	add	x0, x29, #0x18
+  410418:	97ffff16 	bl	410070 <backtrace@plt>
+  41041c:	7100141f 	cmp	w0, #0x5
+  410420:	54000101 	b.ne	410440 <capture+0xa0>  // b.any
+  410424:	ad4107a0 	ldp	q0, q1, [x29, #32]
+  410428:	90000180 	adrp	x0, 440000 <strtoul@GLIBC_2.17>
+  41042c:	91018000 	add	x0, x0, #0x60
+  410430:	ad000400 	stp	q0, q1, [x0]
+  410434:	52800020 	mov	w0, #0x1                   	// #1
+  410438:	a8c47bfd 	ldp	x29, x30, [sp], #64
+  41043c:	d65f03c0 	ret
+  410440:	97ffff18 	bl	4100a0 <abort@plt>
+
+Disassembly of section .fini:
+stripped
+./stripped(capture+0x14)[0x410234]
+./stripped(scan+0x8)[0x410270]
+./stripped(route+0x8)[0x410288]
+./stripped(serve+0x8)[0x410298]
+./stripped(main+0x8)[0x4100c8]
+/lib64/libc.so.6(+0x30558)[0xffffaf70a558]
+/lib64/libc.so.6(__libc_start_main+0x9c)[0xffffaf70a63c]
+./stripped(_start+0x30)[0x410130]
+0x41026f
+stripped:     file format elf64-littleaarch64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .text:
+
+0000000000410280 <route>:
+  410280:	f81f0ffe 	str	x30, [sp, #-16]!
+  410284:	97fffff9 	bl	410268 <scan>
+  410288:	f84107fe 	ldr	x30, [sp], #16
+  41028c:	d65f03c0 	ret
+
+Disassembly of section .fini:
+scan
+??:?
+trial 0 none 100000 160009 2046745760
+trial 0 fp 100000 346548 2046745760 scan route serve main
+trial 0 cfi 100000 166843586 2046745760 scan route serve main
+trial 1 none 100000 159644 2046745760
+trial 1 cfi 100000 163792545 2046745760 scan route serve main
+trial 1 fp 100000 346332 2046745760 scan route serve main
+trial 2 fp 100000 348426 2046745760 scan route serve main
+trial 2 none 100000 157897 2046745760
+trial 2 cfi 100000 166318882 2046745760 scan route serve main
+trial 3 fp 100000 346500 2046745760 scan route serve main
+trial 3 cfi 100000 165044058 2046745760 scan route serve main
+trial 3 none 100000 157705 2046745760
+trial 4 cfi 100000 163661924 2046745760 scan route serve main
+trial 4 none 100000 159951 2046745760
+trial 4 fp 100000 346354 2046745760 scan route serve main
+trial 5 cfi 100000 165892560 2046745760 scan route serve main
+trial 5 fp 100000 360049 2046745760 scan route serve main
+trial 5 none 100000 162766 2046745760
+trial 6 none 100000 156890 2046745760
+trial 6 fp 100000 346329 2046745760 scan route serve main
+trial 6 cfi 100000 163953772 2046745760 scan route serve main
+trial 7 none 100000 155848 2046745760
+trial 7 cfi 100000 165508957 2046745760 scan route serve main
+trial 7 fp 100000 346733 2046745760 scan route serve main
+trial 8 fp 100000 350230 2046745760 scan route serve main
+trial 8 none 100000 156114 2046745760
+trial 8 cfi 100000 163261176 2046745760 scan route serve main
+trial 9 fp 100000 346586 2046745760 scan route serve main
+trial 9 cfi 100000 162549776 2046745760 scan route serve main
+trial 9 none 100000 161215 2046745760
+trial 10 cfi 100000 167892676 2046745760 scan route serve main
+trial 10 none 100000 156624 2046745760
+trial 10 fp 100000 346288 2046745760 scan route serve main
+trial 11 cfi 100000 163570550 2046745760 scan route serve main
+trial 11 fp 100000 346298 2046745760 scan route serve main
+trial 11 none 100000 160490 2046745760
+ns/capture none median/min/max 1.5877050000000001 1.55848 1.62766
+ns/capture fp median/min/max 3.4652399999999997 3.46288 3.60049
+ns/capture cfi median/min/max 1644.9891499999999 1625.49776 1678.92676
