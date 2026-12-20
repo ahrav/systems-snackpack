@@ -1,8 +1,7 @@
-//! Counts byte equality with scalar, SWAR, and AArch64 NEON implementations.
+//! Count byte matches with a byte loop, packed integers or 128-bit vectors.
 //!
-//! The three functions return the same count. The SWAR path uses a word-level
-//! zero-byte test as a prefilter; it still counts candidate bytes exactly. The
-//! NEON path processes 16 bytes at a time when the current CPU supports NEON.
+//! A candidate mask needs rechecks. An exact mask contributes one bit per match.
+//! Run `cargo run --example count_eq` for the adjacent-byte counterexample.
 //!
 //! # Examples
 //!
@@ -60,6 +59,54 @@ pub fn count_eq_neon(input: &[u8], needle: u8) -> usize {
     count_eq_scalar(input, needle)
 }
 
+/// Counts matching lanes directly in full words, then scans the remaining bytes.
+///
+/// ```
+/// use systems_snackpack_topic_001::count_eq_swar;
+/// assert_eq!(count_eq_swar(b"\n\x0bA\nB\x8a\x0bC!", b'\n'), 2);
+/// ```
+pub fn count_eq_swar(input: &[u8], needle: u8) -> usize {
+    let (words, tail) = input.as_chunks::<8>();
+    let target = u64::from_le_bytes([needle; 8]);
+    let mut count = 0;
+    for &word in words {
+        count += zero_mask(u64::from_le_bytes(word) ^ target).count_ones() as usize;
+    }
+    count + count_eq_scalar(tail, needle)
+}
+
+fn zero_mask(x: u64) -> u64 {
+    const LOW: u64 = !HIGHS;
+    // Each sum is at most 254. Restoring x also rejects a lane of 0x80.
+    !(((x & LOW) + LOW) | x | LOW)
+}
+
+/// Counts with SSE2 on x86-64 or NEON on AArch64, with a byte-loop fallback.
+pub fn count_eq_simd(input: &[u8], needle: u8) -> usize {
+    #[cfg(target_arch = "x86_64")]
+    if std::is_x86_feature_detected!("sse2") {
+        // SAFETY: the CPU supports the required instruction set.
+        return unsafe { count_eq_sse2(input, needle) };
+    }
+    count_eq_neon(input, needle)
+}
+
+#[cfg(target_arch = "x86_64")]
+#[target_feature(enable = "sse2")]
+unsafe fn count_eq_sse2(input: &[u8], needle: u8) -> usize {
+    use core::arch::x86_64::{_mm_cmpeq_epi8, _mm_loadu_si128, _mm_movemask_epi8, _mm_set1_epi8};
+
+    let (blocks, tail) = input.as_chunks::<16>();
+    let target = _mm_set1_epi8(needle as i8);
+    let mut count = 0;
+    for block in blocks {
+        // SAFETY: each array supplies 16 initialized bytes. This load accepts any alignment.
+        let bytes = unsafe { _mm_loadu_si128(block.as_ptr().cast()) };
+        count += _mm_movemask_epi8(_mm_cmpeq_epi8(bytes, target)).count_ones() as usize;
+    }
+    count + count_eq_scalar(tail, needle)
+}
+
 fn has_zero_byte(word: u64) -> bool {
     word.wrapping_sub(ONES) & !word & HIGHS != 0
 }
@@ -107,5 +154,52 @@ mod tests {
             assert_eq!(count_eq_swar_prefilter(&input, needle), expected);
             assert_eq!(count_eq_neon(&input, needle), expected);
         }
+    }
+}
+
+#[cfg(test)]
+mod exact_tests {
+    use super::*;
+
+    #[test]
+    fn adjacent_lanes() {
+        for pair in 0..=u16::MAX {
+            let [a, b] = pair.to_le_bytes();
+            let input = [a, b, 0x80, 0xff, 3, 1, 1, 1];
+            let x = u64::from_le_bytes(input);
+            let expected = input.map(|v| if v == 0 { 0x80 } else { 0 });
+            assert_eq!(zero_mask(x).to_le_bytes(), expected);
+            assert_eq!(has_zero_byte(x), a == 0 || b == 0);
+        }
+        let x = u64::from_le_bytes(*b"\n\x0bA\nB\x8a\x0bC") ^ (ONES * 10);
+        assert_eq!((x.wrapping_sub(ONES) & !x & HIGHS).count_ones(), 3);
+        assert_eq!(zero_mask(x), 0x8000_0080);
+    }
+
+    fn check(input: &[u8]) {
+        // A histogram derives all 256 answers without using any scan under test.
+        let mut freq = [0usize; 256];
+        for &byte in input {
+            freq[usize::from(byte)] += 1;
+        }
+        for n in 0..=u8::MAX {
+            let expected = freq[usize::from(n)];
+            assert_eq!(count_eq_scalar(input, n), expected);
+            assert_eq!(count_eq_swar_prefilter(input, n), expected);
+            assert_eq!(count_eq_swar(input, n), expected);
+            assert_eq!(count_eq_simd(input, n), expected);
+        }
+    }
+
+    #[test]
+    fn lengths_offsets_and_dense_blocks() {
+        let data: Vec<_> = (0u8..=255).map(|i| i.wrapping_mul(73)).collect();
+        for start in 0..16 {
+            for len in 0..=65 {
+                check(&data[start..start + len]);
+            }
+        }
+        check(&[0xff; 4099]);
+        check(&[10, 11, 10, 11, 10, 11, 10, 10].repeat(513));
     }
 }
