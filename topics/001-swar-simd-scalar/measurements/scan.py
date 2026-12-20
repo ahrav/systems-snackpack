@@ -12,7 +12,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 OUT = Path(sys.argv[1]).resolve()
 OUT.mkdir(parents=True, exist_ok=False)
-MODES = ["scalar", "loop", "repeat", "prefilter", "exact", "simd"]
+MODES = ["scalar", "loop", "repeat", "prefilter", "exact", "simd", "word", "check"]
 CASES = {"short": 2, "tail": 5, "sparse": 257, "spaced": 8193, "cluster": 8193}
 rng = random.Random(20261220)
 
@@ -33,11 +33,11 @@ def schedule():
     # Each label occupies each position twice per workload. Each ordered
     # neighboring pair also occurs twice. One child handles one timed batch.
     for cycle in range(2):
-        blocks = list(itertools.product(CASES, range(6)))
+        blocks = list(itertools.product(CASES, range(8)))
         rng.shuffle(blocks)
         for case, shift in blocks:
-            for pos, delta in enumerate([0, 1, 5, 2, 4, 3]):
-                yield case, 6 * cycle + shift, pos, MODES[(shift + delta) % 6]
+            for pos, delta in enumerate([0, 1, 7, 2, 6, 3, 5, 4]):
+                yield case, 8 * cycle + shift, pos, MODES[(shift + delta) % 8]
 
 
 if hasattr(os, "sched_getaffinity"):
@@ -51,8 +51,9 @@ with (OUT / "raw.csv").open("w", newline="") as f:
     rows = csv.writer(f)
     rows.writerow("case block position method bytes calls count checksum ns".split())
     for case, block, pos, mode in schedule():
-        binary = "novec" if mode == "scalar" else "native"
-        method = "loop" if mode in ("scalar", "repeat") else mode
+        binary = "novec" if mode in ("scalar", "word", "check") else "native"
+        method = {"scalar": "loop", "repeat": "loop", "word": "exact",
+                  "check": "prefilter"}.get(mode, mode)
         result = subprocess.check_output([OUT / binary, method, case], text=True, timeout=30)
         size, calls, count, total, ns = map(int, result.split(","))
         rows.writerow([case, block, pos, mode, size, calls, count, total, ns])

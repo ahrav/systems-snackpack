@@ -18,7 +18,7 @@ fn main() {
         Some("short") => (b"\n\x0bA\nB\x8a\x0bC", 8, 7),
         Some("tail") => (b"\n\x0bA\nB\x8a\x0bC", 8, 17),
         Some("sparse") => (b"\n", 256, 65539),
-        Some("spaced") => (b"\n\x0bAAAAAA", 8, 65539),
+        Some("spaced") => (b"\nAAAAAAA", 8, 65539),
         Some("cluster") => (b"\n\n\n\n\n\n\n\n", 64, 65539),
         _ => panic!("expected short, tail, sparse, spaced or cluster"),
     };
