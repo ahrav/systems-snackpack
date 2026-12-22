@@ -4,6 +4,10 @@ This crate supplies a deterministic two-phase workload for testing PMU skid,
 precise sampling, and multiplex scaling. It does not wrap `perf` or interpret a
 host automatically.
 
+[Round 2](rounds/02.md) compares two price scans. On one x86-64 guest,
+443 of 1,153 branch-miss samples landed on adds. The [measurements](measurements/2026-12-22.md)
+show how to check the sample headers, exposure and recording overhead.
+
 ## Measurement model
 
 For event rate `x(t)`, true event count is `C = integral(x(t) dt)`. When the

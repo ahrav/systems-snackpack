@@ -21,3 +21,8 @@
 
 - [Fuse: Accurate Multiplexing of Hardware Performance Counters Across Program Phases](https://research.manchester.ac.uk/files/59933625/TACO_submission_v2.pdf): phase-dependent multiplexing error.
 - [Tintin: Efficient Multiplexing of Hardware Performance Counters](https://www.usenix.org/system/files/osdi25-li.pdf): counter-capacity and multiplexing measurements.
+
+## Round 2
+
+- [Linux sample header](https://github.com/torvalds/linux/blob/master/include/uapi/linux/perf_event.h). For a sample record, bit 14 of the misc field marks an exact eventing IP.
+- [Intel Sapphire Rapids core events](https://perfmon-events.intel.com/platforms/sapphirerapids/core-events/core/). See BR_MISP_RETIRED.ALL_BRANCHES. Check what the guest can actually record.
