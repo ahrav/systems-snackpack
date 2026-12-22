@@ -1,7 +1,6 @@
-"""Print each table row from driver CSV. Require every run to match the schedule."""
+"""Print each table row from driver CSV on stdin. Require whole rows in schedule order."""
 
 import csv
-import fileinput
 import statistics
 import sys
 
@@ -21,8 +20,12 @@ def main(lines):
         runs.setdefault(row.get("host", "run"), []).append(row)
     out = []
     for host, rows in runs.items() or [("run", [])]:
-        if [tuple(row.get(field) for field in FIELDS) for row in rows] != planned:
-            sys.exit(f"{host}: {len(rows)} rows differ from the {len(planned)}-row schedule")
+        # The driver validates method, size, count, sum and positive `ns` before writing.
+        # Because `sum` follows `ns`, a cut inside `ns` leaves `sum` missing.
+        cut = any(None in row or None in row.values() for row in rows)
+        if cut or [tuple(row.get(field) for field in FIELDS) for row in rows] != planned:
+            want = f"{len(planned)} whole rows in schedule order"
+            sys.exit(f"{host}: {len(rows)} rows, expected {want}")
         for n in CALLS:
             cuts = {}
             for label in LABELS:
@@ -47,5 +50,6 @@ def main(lines):
 
 
 if __name__ == "__main__":
-    with fileinput.input() as source:
-        main(source)
+    if sys.argv[1:]:
+        sys.exit("usage: python3 measurements/summary.py < run.csv")
+    main(sys.stdin)
