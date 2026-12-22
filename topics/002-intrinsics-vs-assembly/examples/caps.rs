@@ -1,5 +1,5 @@
-//! Compare two unsigned pixel limits. Run with `rustc --edition 2024 -O caps.rs && ./caps`.
-//! The destination must have one byte per source byte. Only the final image matters.
+//! Compare two unsigned pixel limits. Only the final image matters. Slice lengths must match.
+//! `cargo run --release --example caps` checks each method; `<method> <bytes> <reps>` times one.
 
 use std::hint::black_box;
 use std::time::Instant;
@@ -59,8 +59,8 @@ mod simd {
         assert_eq!(src.len(), dst.len());
         let (input, tail) = src.as_chunks::<16>();
         let (output, rest) = dst.as_chunks_mut::<16>();
-        // SAFETY: Each disjoint block has 16 valid bytes. The selected instructions
-        // accept unaligned addresses. SSE2 splats retain the original u8 bits.
+        // SAFETY: NEON or SSE2 is enabled for this entire build. Each disjoint block has 16 valid
+        // bytes. The instructions accept unaligned addresses. SSE2 splats keep the u8 bit pattern.
         unsafe {
             let a = splat(SENSOR as _);
             let b = splat(EXPORT as _);
@@ -149,11 +149,11 @@ mod tests {
     use super::*;
 
     #[test]
-    fn every_value_in_every_lane() {
+    fn every_value_in_every_lane_and_tail_slot() {
         for &(_, apply) in METHODS {
             for base in 0..=255u8 {
-                let src: [u8; 16] = std::array::from_fn(|i| base.wrapping_add(i as u8));
-                let mut dst = [0; 16];
+                let src: [u8; 31] = std::array::from_fn(|i| base.wrapping_add(i as u8));
+                let mut dst = [0; 31];
                 apply(&src, &mut dst);
                 assert_eq!(dst, src.map(oracle));
             }
@@ -176,6 +176,17 @@ mod tests {
                     }
                     assert_eq!(dst, expected, "{id} length {n} offset {offset}");
                 }
+            }
+        }
+    }
+
+    #[test]
+    fn unequal_lengths_panic() {
+        for &(id, apply) in METHODS {
+            for len in [15, 17] {
+                let call = move || apply(&[0; 16], &mut [0; 17][..len]);
+                let outcome = std::panic::catch_unwind(call);
+                assert!(outcome.is_err(), "{id} destination {len}");
             }
         }
     }
