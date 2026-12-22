@@ -15,8 +15,10 @@ cargo bench --workspace --no-run
 
 ## Repository rules
 
-- Topic numbers stay fixed at 1 through 143.
-- A revisit adds a new round inside the existing topic crate.
+- Topic IDs are permanent. Continue with the next untaught ID each day.
+- Append 50 new topics to [the catalog](TOPICS.md) at the end of every batch.
+  Never cycle back to the beginning.
+- [Topic 144](topics/144-http-range-assembly/) covers HTTP range assembly.
 - Public Rust APIs carry rustdoc. Doctests, tests, and benchmark programs must compile.
 - Measurement notes name the machine, toolchain, flags, input, and result.
 
