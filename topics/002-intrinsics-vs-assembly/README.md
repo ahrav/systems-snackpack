@@ -17,3 +17,11 @@ Run the benchmark program:
 ```bash
 cargo bench -p systems-snackpack-topic-002 --bench fold
 ```
+
+[Round 2](rounds/02.md) applies two brightness limits to unsigned pixels.
+Compare ordinary Rust, two intrinsics, two inline assembly calls and a
+single hand-simplified call on AArch64 NEON or x86-64 SSE2.
+
+```sh
+cargo run -p systems-snackpack-topic-002 --release --example caps
+```
