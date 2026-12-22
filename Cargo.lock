@@ -168,6 +168,10 @@ name = "hardware-software-prefetching"
 version = "0.1.0"
 
 [[package]]
+name = "http-range-assembly"
+version = "0.1.0"
+
+[[package]]
 name = "idempotency-concurrency"
 version = "0.1.0"
 

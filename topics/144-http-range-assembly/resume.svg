@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="244" viewBox="0 0 800 244">
+<title>Resume the cached prefix ABCD with If-Range v1</title>
+<rect width="800" height="244" rx="16" fill="#f3f6fa"/>
+<g font-family="Helvetica, sans-serif" fill="#142744" font-size="18">
+<text x="24" y="38" font-weight="bold" font-size="22">Cached prefix ABCD  ·  Request bytes 4–7 with If-Range: "v1"</text>
+<text x="24" y="93" font-weight="bold">206 · Same version</text>
+<text x="24" y="119">Keep prefix and add suffix</text>
+<text x="24" y="177" font-weight="bold">200 · Full response</text>
+<text x="24" y="203">Replace all eight bytes</text>
+<rect x="313" y="64" width="220" height="64" fill="#174877" rx="6"/>
+<rect x="535" y="64" width="220" height="64" fill="#09675f" rx="6"/>
+<rect x="313" y="148" width="442" height="64" fill="#834124" rx="6"/>
+<g fill="white" font-family="Menlo, monospace" font-size="28" text-anchor="middle">
+<text x="423" y="105">A B C D</text><text x="645" y="105">E F G H</text>
+<text x="423" y="190">1 2 3 4</text><text x="645" y="190">5 6 7 8</text>
+</g></g></svg>
