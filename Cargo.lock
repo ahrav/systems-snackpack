@@ -304,6 +304,10 @@ name = "sequence-locks"
 version = "0.1.0"
 
 [[package]]
+name = "short-vectored-writes"
+version = "0.1.0"
+
+[[package]]
 name = "spectre-era-performance-tradeoffs"
 version = "0.1.0"
 
