@@ -19,6 +19,7 @@ The example prints `accepted=5 left=2`, then `accepted=2 left=0`.
 ## Use one cursor per pending frame
 
 `step` attempts one write. Keep one writer in charge until the frame finishes.
+A second writer can insert bytes between a short write and its continuation.
 Each retry uses the same mutable view of the remaining descriptors.
 
 | Outcome | Action |
@@ -31,8 +32,7 @@ Each retry uses the same mutable view of the remaining descriptors.
 | Broken stream | Stop. Use the application protocol to resolve delivery before replay. |
 
 With edge-triggered readiness, drain until blocked or complete. Schedule a
-local continuation if a fairness limit ends the turn early. A second writer
-could otherwise insert bytes between a short write and its continuation.
+local continuation if a fairness limit ends the turn early.
 
 Coalescing into one buffer simplifies the offset and costs a copy. Sending
 one slice per call can take more calls. Vectored writes keep existing buffers
