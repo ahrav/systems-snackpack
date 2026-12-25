@@ -276,6 +276,10 @@ name = "quorum-consistency-costs"
 version = "0.1.0"
 
 [[package]]
+name = "reactor-wake"
+version = "0.1.0"
+
+[[package]]
 name = "reader-writer-collapse"
 version = "0.1.0"
 
