@@ -622,6 +622,10 @@ name = "wal-retention"
 version = "0.1.0"
 
 [[package]]
+name = "watch-overflow"
+version = "0.1.0"
+
+[[package]]
 name = "work-stealing"
 version = "0.1.0"
 
