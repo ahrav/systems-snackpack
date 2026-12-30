@@ -120,6 +120,10 @@ name = "deficit-round-robin"
 version = "0.1.0"
 
 [[package]]
+name = "descriptor-passing"
+version = "0.1.0"
+
+[[package]]
 name = "distributed-atomic-commit"
 version = "0.1.0"
 
