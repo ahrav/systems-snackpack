@@ -10,7 +10,7 @@ if [ "$(uname)" = Linux ]; then
   lscpu | grep -Ei 'model name|architecture|vendor id|^model:|cpu part' || true
   grep Cpus_allowed_list /proc/self/status
 else
-  sysctl -n machdep.cpu.brand_string
+  system_profiler SPHardwareDataType | grep "Chip:" || uname -m
   sw_vers
 fi
 for level in 0 3; do
